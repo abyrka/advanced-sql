@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AdvancedSQL.sqlproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
