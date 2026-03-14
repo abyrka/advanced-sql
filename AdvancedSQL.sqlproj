@@ -77,6 +77,7 @@
     <None Include="Scripts\Merge_UserAddresses.sql" />
     <None Include="Scripts\PartitionFunction_AvgAgeByGender.sql" />
     <None Include="AdvancedSQL_local.publish.xml" />
+    <None Include=".gitignore" />
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="Scripts\SeedData.sql" />

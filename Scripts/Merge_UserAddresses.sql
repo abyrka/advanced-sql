@@ -8,9 +8,19 @@ DECLARE @SourceAddresses TABLE
     Address NVARCHAR(255)
 );
 
+INSERT INTO @SourceAddresses VALUES
+-- UPDATE existing address for Oleksandr
+(1, 1, geography::Point(50.4501, 30.5234, 4326), 'Kyiv Center Updated'),
+-- KEEP address for Dmytro (same data)
+(3, 2, geography::Point(50.4017, 30.3928, 4326), 'Kyiv outskirts'),
+-- INSERT new address for Iryna
+(NULL, 5, geography::Point(50.4700, 30.5000, 4326), 'Kyiv Troyeshchyna'),
+-- INSERT second address for Kateryna
+(NULL, 8, geography::Point(50.5100, 30.3000, 4326), 'Irpin New District');
+
 MERGE dbo.Address AS target
 USING @SourceAddresses AS source
-ON target.Id = source.Id
+ON target.Id = source.Id AND target.UserId = source.UserId
 
 WHEN MATCHED THEN
     UPDATE SET
